@@ -10,6 +10,9 @@ const connectMySQL = require('./src/config/mysqldb'); // MySQL connection (optio
 const userRoute = require('./src/routes/v1/user_account.route');
 const serviceRoute = require('./src/routes/v1/service.route');
 const fileUploadRoutes = require('./src/routes/v1/file_upload.routes');
+const walletLedgerRoutes = require('./src/routes/v1/wallet_Ledger.routes');
+const userwalletroutes = require('./src/routes/v1/wallet_Routes');
+
 const { envoriment, api_url } = require('./envConfig');
 const port = process.env.PORT || 3004;
 const app = express();
@@ -24,13 +27,7 @@ app.use(bodyParser.urlencoded({limit: '250mb', extended: true}));
 //global._basedir = "../"+_dirname;
 app.use(httpContext.middleware);
 
-// Middleware: CORS
-// const corsOpts = {
-//   origin: '*',
-//   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-//   allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'x-api-key']
-// };
-// app.use(cors(corsOpts));
+
 
   const corsOpts = {
     origin: '*',
@@ -54,6 +51,9 @@ app.use(cors(corsOpts));
 app.use("/api/v1/user", userRoute);
 app.use("/api/v1/service", serviceRoute);
 app.use('/api/v1/files', fileUploadRoutes);
+app.use("/api/wallet-ledger", walletLedgerRoutes);
+app.use("/api/wallets",userwalletroutes)
+
 
 const start = async () => {
   try {
